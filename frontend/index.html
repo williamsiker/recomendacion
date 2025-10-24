@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recomendador de Películas</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app" data-api-base="http://127.0.0.1:8000">
+      <header class="header">
+        <h1>Recomendador de Películas</h1>
+        <p>
+          Explora sugerencias generadas por el modelo de similitud basado en el dataset TMDB 5000.
+          Selecciona una película y descubre opciones relacionadas.
+        </p>
+      </header>
+
+      <main class="content">
+        <section class="controls">
+          <form id="searchForm">
+            <label for="movieSearch">Busca una película:</label>
+            <div class="search-group">
+              <input
+                id="movieSearch"
+                name="movieSearch"
+                type="text"
+                placeholder="Escribe para filtrar..."
+                autocomplete="off"
+              />
+              <button type="button" id="searchButton">Buscar</button>
+            </div>
+            <ul id="suggestionsList" class="suggestions-list" hidden></ul>
+            <label for="movieSelect">Selecciona un título disponible:</label>
+            <select id="movieSelect" name="movieSelect" required></select>
+
+            <label for="topN">Número de recomendaciones:</label>
+            <input id="topN" name="topN" type="number" min="1" max="20" value="5" />
+
+            <div class="actions">
+              <button type="submit">Obtener recomendaciones</button>
+              <button type="button" id="clearButton" class="ghost">Limpiar</button>
+            </div>
+          </form>
+          <div id="statusMessage" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="results-area">
+          <section class="selected-movie" id="selectedMovie" hidden>
+            <div class="selected-poster poster-wrapper">
+              <img class="poster" id="selectedPoster" alt="" loading="lazy" />
+              <div class="poster-placeholder" id="selectedPosterPlaceholder" hidden>
+                Póster no disponible
+              </div>
+            </div>
+            <div class="selected-details">
+              <h2 id="selectedTitle"></h2>
+              <p id="selectedMeta" class="selected-meta"></p>
+              <div class="chip-group" id="selectedGenres"></div>
+              <p id="selectedOverview" class="selected-overview"></p>
+              <div class="meta-row">
+                <span id="selectedDirector" class="meta-pill" hidden></span>
+              </div>
+              <p id="selectedCastLabel" class="group-label" hidden>Reparto destacado</p>
+              <div class="chip-group" id="selectedCast"></div>
+              <p id="selectedKeywordsLabel" class="group-label" hidden>Palabras clave</p>
+              <div class="chip-group keyword-group" id="selectedKeywords"></div>
+            </div>
+          </section>
+
+          <section class="results" id="results"></section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          API disponible en <code>/recommendations</code> y <code>/movies</code>.
+          Configura la variable de entorno <code>API_CORS_ALLOW_ORIGINS</code> en el backend
+          para permitir dominios adicionales.
+        </p>
+      </footer>
+    </div>
+
+    <template id="cardTemplate">
+      <article class="card">
+        <div class="poster-wrapper">
+          <img class="poster" alt="" loading="lazy" />
+          <span class="score"></span>
+          <div class="poster-placeholder" hidden>Póster no disponible</div>
+        </div>
+        <div class="card-body">
+          <h3 class="title"></h3>
+          <p class="subtitle"></p>
+          <ul class="meta-list"></ul>
+          <div class="chip-group genres"></div>
+          <p class="overview"></p>
+          <div class="chip-group keywords"></div>
+          <div class="chip-group cast"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
